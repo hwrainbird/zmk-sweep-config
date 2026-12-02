@@ -120,6 +120,8 @@
         };
 
         // Layer 2: Navigation and One-shot modifiers (accessed via ESC key)
+        // PgUp on F with PgDn below it on S, Home and End either side (R, T).
+        // Ctrl+End (jump to the latest message in Claude Code): Esc, X, T.
         layer_2 {
             display-name = "Nav";
             bindings = <
@@ -127,8 +129,8 @@
         //│          │          │ PAGE_UP  │          │          │   │          │          │ UP       │          │          │
             &trans     &trans     &kp PG_UP  &trans     &trans         &trans     &trans     &kp UP     &trans     &trans
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│ OS_LSFT  │          │          │          │          │   │ LEFT     │ DOWN     │ UP       │ RIGHT    │ RSFT     │
-            &sk LSHFT  &trans     &trans     &trans     &trans         &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp RSHFT
+        //│ OS_LSFT  │ HOME     │ PAGE_DN  │ END      │          │   │ LEFT     │ DOWN     │ UP       │ RIGHT    │ RSFT     │
+            &sk LSHFT  &kp HOME   &kp PG_DN  &kp END    &trans         &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp RSHFT
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│          │ OS_LCTL  │ OS_LALT  │ OS_LGUI  │          │   │          │          │          │ RCTL     │          │
             &trans     &sk LCTRL  &sk LALT   &sk LGUI   &trans         &trans     &trans     &trans     &kp RCTRL  &trans
