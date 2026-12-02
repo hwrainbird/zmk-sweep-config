@@ -92,12 +92,22 @@ $flash || exit 0
 # A nice!nano in its bootloader shows up as a drive called NICENANO; copying
 # the .uf2 onto it flashes it, and it restarts with the new firmware.
 echo "$pairs" | while read -r board shield; do
+  # The bootloader keys sit on the half they reset: Space + Q is the left
+  # half's, Space + / the right's.
   case $shield in
-    *left*) keys="hold Space, tap Q" ;;
-    *right*) keys="hold Space, tap /" ;;
-    *) keys="double-tap its reset button" ;;
+    *left*) half="left"; keys="Hold Space and tap Q" ;;
+    *right*) half="right"; keys="Hold Space and tap /" ;;
+    *) half="$shield"; keys="" ;;
   esac
-  echo "Flash $shield: put it in its bootloader ($keys), or plug it in and double-tap reset."
+  echo ""
+  echo "Flash the $half half:"
+  echo "  1. Plug the USB cable into the $half half."
+  if [ -n "$keys" ]; then
+    echo "  2. $keys. If nothing happens, double-tap its reset button."
+  else
+    echo "  2. Double-tap its reset button."
+  fi
+  echo "Waiting for the NICENANO drive..."
   drive=""
   while [ -z "$drive" ]; do
     for d in /Volumes/NICENANO "/run/media/${USER:-}/NICENANO" "/media/${USER:-}/NICENANO"; do
@@ -107,6 +117,6 @@ echo "$pairs" | while read -r board shield; do
   done
   # The drive disappears as the half restarts, which cp can report as an error
   cp "$OUT/$shield-$board-zmk.uf2" "$drive/" 2>/dev/null || true
-  echo "Flashed $shield."
+  echo "Flashed the $half half."
   while [ -d "$drive" ]; do sleep 1; done  # gone before waiting for the next half
 done
