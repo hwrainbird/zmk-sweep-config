@@ -7,8 +7,8 @@
 #include <dt-bindings/zmk/pointing.h>
 
 // Indexes of the last layers below.
-#define MEDIA 12
-#define CLEANSHOT 13
+#define MEDIA 11
+#define CLEANSHOT 12
 
 // Tap a layer-tap key, then press and hold it within 175ms, and it repeats
 // (eeee, or Backspace) instead of switching layer. Same window as mt.
@@ -56,19 +56,19 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
         bspc_ret {
-            if-layers = <8 3>;
-            then-layer = <9>;
+            if-layers = <7 3>;
+            then-layer = <8>;
         };
         bspc_space {
-            if-layers = <8 7>;
-            then-layer = <10>;
+            if-layers = <7 6>;
+            then-layer = <9>;
         };
         space_ret {
-            if-layers = <7 3>;
-            then-layer = <11>;
+            if-layers = <6 3>;
+            then-layer = <10>;
         };
         esc_space {
-            if-layers = <2 7>;
+            if-layers = <2 6>;
             then-layer = <CLEANSHOT>;
         };
         esc_ret {
@@ -89,13 +89,13 @@
         //│  SFT+Q   │          │          │          │          │   │          │          │          │          │          │
             &mt LG(LC(LSHFT)) Q &kp W &kp F &kp P &kp B            &kp J &kp L &kp U &kp Y &kp COLON
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│ LSFT+A   │  R       │ LT1+S    │  T       │  G       │   │  M       │ LT6+N    │ LT5+E    │ LT4+I    │ RSFT+O   │
-            &mt LSHFT A &kp R    &lt 1 S    &kp T      &kp G          &kp M      &lt 6 N    &lt 5 E    &lt 4 I    &mt RSHFT O
+        //│ LSFT+A   │  R       │ LT1+S    │  T       │  G       │   │  M       │ LT5+N    │ LT4+E    │  I       │ RSFT+O   │
+            &mt LSHFT A &kp R    &lt 1 S    &kp T      &kp G          &kp M      &lt 5 N    &lt 4 E    &kp I      &mt RSHFT O
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  Z       │ LCTL+X   │ LALT+C   │ LGUI+D   │  V       │   │  K       │ LGUI+H   │ LALT+,   │ RCTL+.   │  /       │
             &kp Z      &mt LCTRL X &mt LALT C &mt LGUI D &kp V       &kp K      &mt LGUI H &mt LALT COMMA &mt RCTRL DOT &kp FSLH
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                            &lt 2 ESC   &lt 8 BSPC    &lt 7 SPACE &lt 3 RET
+                                            &lt 2 ESC   &lt 7 BSPC    &lt 6 SPACE &lt 3 RET
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
@@ -139,45 +139,28 @@
         };
 
         // Layer 3: Symbols (accessed via RET key)
+        // Labels show what the British Mac layout types, not ZMK's US names:
+        // RA(N3) is #, LS(N3) is £, RA(N2) is €, RA(N) a dead ~.
         layer_3 {
             display-name = "Symbols";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │ <        │ >        │          │   │ &        │ _        │ |        │ '        │ $        │
-            &trans     &trans     &kp LT     &kp GT     &trans         &kp AMPS   &kp UNDER  &kp PIPE   &kp SQT    &kp DLLR
+        //│ @        │ =        │ <        │ >        │ ;        │   │ &        │ _        │ |        │ '        │ $        │
+            &kp AT     &kp EQUAL  &kp LT     &kp GT     &kp SEMI       &kp AMPS   &kp UNDER  &kp PIPE   &kp SQT    &kp DLLR
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│ LSFT+^   │ *        │ (        │ )        │ %        │   │ £        │ RALT+N   │ /        │ "        │ #        │
+        //│ LSFT+^   │ *        │ (        │ )        │ %        │   │ #        │ ~ (dead) │ /        │ "        │ £        │
             &mt LSHFT CARET &kp ASTRK &kp LPAR &kp RPAR &kp PRCNT     &kp RA(N3) &kp RA(N)  &kp FSLH   &kp DQT    &kp LS(N3)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │ LALT+[   │ LGUI+]   │ !        │   │ %        │ RGUI+-   │ RALT+\   │ RCTL+`   │ @        │
-            &trans     &trans     &mt LALT LBKT &mt LGUI RBKT &kp EXCL  &kp PRCNT &mt RGUI MINUS &mt RALT BSLH &mt RCTRL GRAVE &kp RA(N2)
+        //│ {        │ }        │ LALT+[   │ LGUI+]   │ !        │   │ %        │ RGUI+-   │ RALT+\   │ RCTL+`   │ €        │
+            &kp LBRC   &kp RBRC   &mt LALT LBKT &mt LGUI RBKT &kp EXCL  &kp PRCNT &mt RGUI MINUS &mt RALT BSLH &mt RCTRL GRAVE &kp RA(N2)
         //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
                                              &trans     &trans         &trans     &trans
         //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
             >;
         };
 
-        // Layer 4: More symbols and media (accessed via I key)
+        // Layer 4: Function keys (accessed via E key)
         layer_4 {
-            display-name = "Sym 2";
-            bindings = <
-        //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │ :        │ <        │ >        │ ;        │   │ MUTE     │ VOL_DN   │ VOL_UP   │          │          │
-            &trans     &kp COLON  &kp LT     &kp GT     &kp SEMI       &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &trans   &trans
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│ LSHIFT   │ }        │ (        │ )        │ @        │   │ RCTL_UP  │ {        │ }        │          │ +        │
-            &kp LSHFT  &kp RBRC   &kp LPAR   &kp RPAR   &kp AT         &kp LC(UP) &kp LBRC   &kp RBRC   &none      &kp PLUS
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │ LCTL     │ [        │ ]        │ =        │   │ BRI_DN   │ BRI_UP   │ RALT     │ RCTL     │ /        │
-            &trans     &kp LCTRL  &kp LBKT   &kp RBKT   &kp EQUAL      &kp C_BRI_DN &kp C_BRI_UP &kp RALT &kp RCTRL &kp FSLH
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                             &trans     &trans         &trans     &trans
-        //                                 ╰──────────┴──────────╯   ╰──────────┴──────────╯
-            >;
-        };
-
-        // Layer 5: Function keys (accessed via E key)
-        layer_5 {
             display-name = "F-keys";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -195,8 +178,8 @@
             >;
         };
 
-        // Layer 6: Number pad (accessed via N key)
-        layer_6 {
+        // Layer 5: Number pad (accessed via N key)
+        layer_5 {
             display-name = "Numbers";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -214,8 +197,8 @@
             >;
         };
 
-        // Layer 7: Utility (accessed via SPACE key)
-        layer_7 {
+        // Layer 6: Utility (accessed via SPACE key)
+        layer_6 {
             display-name = "Utility";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -233,8 +216,8 @@
             >;
         };
 
-        // Layer 8: MEH combinations (accessed via BSPC key)
-        layer_8 {
+        // Layer 7: MEH combinations (accessed via BSPC key)
+        layer_7 {
             display-name = "MEH";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -252,16 +235,17 @@
             >;
         };
 
-        // Layer 9: HYPER combinations (hold BSPC + RET, either one first)
+        // Layer 8: HYPER combinations (hold BSPC + RET, either one first)
         // Same positions as the MEH layer plus GUI: BSPC+T goes to workspace 3,
         // BSPC+RET+T takes the window there. Other keys fall through to MEH.
         // One thumb per hand; the right thumb is on RET, so HYPER+V stands in
         // for HYPER+SPACE (both move the window to the other monitor).
-        // BSPC+MNEI focuses a window, BSPC+RET+MNEI moves it that way.
+        // BSPC+MNEI focuses a window. BSPC+RET+M/I takes it to the desktop
+        // on its left/right (same screen); N/E are planned to move it down/up.
         // BSPC+J/Y switch tabs in an app, BSPC+RET+J/Y the windows in a group.
         // F and L take Omarchy's SUPER+F (full screen) and SUPER+L (layout),
         // which give way to ⌘F and ⌘L in apps.
-        layer_9 {
+        layer_8 {
             display-name = "HYPER";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -279,8 +263,8 @@
             >;
         };
 
-        // Layer 10: Conditional BSPC + SPACE (layers 8 + 7)
-        layer_10 {
+        // Layer 9: Conditional BSPC + SPACE (layers 7 + 6)
+        layer_9 {
             display-name = "Bspc+Space";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -295,8 +279,8 @@
             >;
         };
 
-        // Layer 11: Conditional SPACE + ENTER (layers 7 + 3)
-        layer_11 {
+        // Layer 10: Conditional SPACE + ENTER (layers 6 + 3)
+        layer_10 {
             display-name = "Space+Ret";
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮   ╭──────────┬──────────┬──────────┬──────────┬──────────╮
@@ -311,7 +295,7 @@
             >;
         };
 
-        // Layer 12: Media (hold ESC + RET, either one first)
+        // Layer 11: Media (hold ESC + RET, either one first)
         // A Mac's top row. M N E I are left/down/up/right as everywhere else:
         // previous track, volume down, volume up, next track. Brightness sits
         // above the volume keys (Y: all the way up), mute and play/pause below
@@ -336,13 +320,13 @@
             >;
         };
 
-        // Layer 13: CleanShot (hold ESC + SPACE, either one first)
+        // Layer 12: CleanShot (hold ESC + SPACE, either one first)
         // Every letter sends Ctrl+Opt+Cmd + that letter, which nothing else
         // uses (MEH and HYPER both include Shift), so any letter can be given
         // any CleanShot action in its Shortcuts settings. Suggested:
         // A area, P previous area, F fullscreen, W window, S scrolling,
         // T text (OCR), R record screen, D desktop icons, H history.
-        // Everything else is blocked so nothing falls through to layer 7.
+        // Everything else is blocked so nothing falls through to layer 6.
         cleanshot_layer {
             display-name = "Screenshots";
             bindings = <
